@@ -1,6 +1,8 @@
 import { trackWhatsAppLead } from '../utils/analytics';
 import ChineseGreenTeaWholesaleArticle from './ChineseGreenTeaWholesaleArticle';
 import ChoosingTeaForWholesaleArticle from './ChoosingTeaForWholesaleArticle';
+import CustomTeaBagDesignsArticle from './CustomTeaBagDesignsArticle';
+import customTeaBagDesigns from './customTeaBagDesigns.json';
 import JasmineGreenTeaMilkTeaArticle from './JasmineGreenTeaMilkTeaArticle';
 import OsmanthusBlackTeaArticle from './OsmanthusBlackTeaArticle';
 import TeaSampleEvaluationArticle from './TeaSampleEvaluationArticle';
@@ -19,6 +21,7 @@ export type KnowledgeArticleData = {
 };
 
 export const knowledgeArticles: KnowledgeArticleData[] = [
+  customTeaBagDesigns,
   {
     category: 'Jasmine Tea / Beverage Guide',
     title: 'Jasmine Green Tea for Milk Tea Shops: Choosing the Right Tea Base',
@@ -208,6 +211,10 @@ export default function TeaKnowledge() {
 }
 
 export function KnowledgeArticle({ article }: { article: KnowledgeArticleData }) {
+  if (article.url === customTeaBagDesigns.url) {
+    return <CustomTeaBagDesignsArticle />;
+  }
+
   if (article.url === '/tea-knowledge/jasmine-green-tea-for-milk-tea-shops') {
     return <JasmineGreenTeaMilkTeaArticle article={article} />;
   }

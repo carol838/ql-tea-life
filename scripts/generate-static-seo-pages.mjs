@@ -8,10 +8,16 @@ const distDirectory = path.join(projectRoot, 'dist');
 const sitemapPath = path.join(projectRoot, 'public', 'sitemap.xml');
 const indexPath = path.join(distDirectory, 'index.html');
 
-const [sitemap, indexHtml] = await Promise.all([
+const [sitemap, indexHtml, customTeaBagDesignsJson] = await Promise.all([
   readFile(sitemapPath, 'utf8'),
   readFile(indexPath, 'utf8'),
+  readFile(path.join(projectRoot, 'src/pages/customTeaBagDesigns.json'), 'utf8'),
 ]);
+
+const customTeaBagDesigns = JSON.parse(customTeaBagDesignsJson);
+const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[character]);
 
 const canonicalPattern = /<link\s+rel=["']canonical["']\s+href=["'][^"']+["']\s*\/>/i;
 
@@ -39,10 +45,26 @@ for (const urlValue of sitemapUrls) {
 
   const routePath = url.pathname.replace(/^\/+|\/+$/g, '');
   const outputPath = path.join(distDirectory, `${routePath}.html`);
-  const routeHtml = indexHtml.replace(
+  let routeHtml = indexHtml.replace(
     canonicalPattern,
     `<link rel="canonical" href="${url.href}" />`,
   );
+
+  if (url.pathname === customTeaBagDesigns.url) {
+    const { seoTitle, description, image, imageAlt } = customTeaBagDesigns;
+    const metadata = [
+      `<meta name="description" content="${escapeHtml(description)}" />`,
+      `<meta property="og:title" content="${escapeHtml(seoTitle)}" />`,
+      `<meta property="og:description" content="${escapeHtml(description)}" />`,
+      `<meta property="og:image" content="${escapeHtml(new URL(image, SITE_URL).href)}" />`,
+      `<meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />`,
+      `<meta property="og:url" content="${escapeHtml(url.href)}" />`,
+      '<meta property="og:type" content="article" />',
+    ];
+    routeHtml = routeHtml
+      .replace(/<title>[^<]*<\/title>/i, () => `<title>${escapeHtml(seoTitle)}</title>`)
+      .replace('</head>', `  ${metadata.join('\n    ')}\n  </head>`);
+  }
 
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, routeHtml, 'utf8');

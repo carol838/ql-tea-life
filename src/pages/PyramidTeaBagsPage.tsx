@@ -394,6 +394,9 @@ export default function PyramidTeaBagsPage() {
             <p className="pyramid-comparison__resource">
               Learn more about <a href="/tea-knowledge/chinese-tea-grades-wholesale-guide">choosing the right tea specification for your market</a>.
             </p>
+            <p className="pyramid-comparison__resource">
+              Explore <a href="/tea-knowledge/custom-tea-bag-designs">custom tea bag designs and personalized tags</a>.
+            </p>
           </div>
           <a className="page-button" href="/private-label">Explore Private Label Solutions</a>
         </div>

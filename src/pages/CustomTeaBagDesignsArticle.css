@@ -1,0 +1,47 @@
+.article-body.custom-tea-design-body {
+  width: min(1000px, calc(100% - 40px));
+}
+
+.custom-tea-design-prose {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.custom-tea-design-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 56px);
+}
+
+.custom-tea-figure {
+  margin: 0;
+}
+
+.custom-tea-figure--lead {
+  margin-bottom: 40px;
+}
+
+.custom-tea-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.custom-tea-figure figcaption {
+  margin-top: 10px;
+  color: var(--color-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .article-body.custom-tea-design-body {
+    width: calc(100% - 28px);
+  }
+
+  .custom-tea-design-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
