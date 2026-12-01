@@ -1,0 +1,60 @@
+.wellness-article .wellness-hero {
+  width: min(1040px, calc(100vw - 40px));
+  margin: 0 0 42px;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.wellness-article img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.wellness-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 26px 0 18px;
+}
+
+.wellness-product-grid > div {
+  padding: 18px;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.wellness-product-grid h3 {
+  margin-top: 0;
+}
+
+.wellness-product-grid img {
+  margin-bottom: 14px;
+}
+
+.wellness-product-grid p:last-child {
+  margin-bottom: 0;
+}
+
+.wellness-packaging {
+  margin: 26px 0 0;
+}
+
+.wellness-packaging figcaption {
+  margin-top: 12px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 580px) {
+  .wellness-product-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wellness-article .wellness-hero {
+    width: 100%;
+    margin-bottom: 28px;
+  }
+}

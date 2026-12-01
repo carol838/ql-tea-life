@@ -3,6 +3,8 @@ import ChineseGreenTeaWholesaleArticle from './ChineseGreenTeaWholesaleArticle';
 import ChoosingTeaForWholesaleArticle from './ChoosingTeaForWholesaleArticle';
 import CustomTeaBagDesignsArticle from './CustomTeaBagDesignsArticle';
 import customTeaBagDesigns from './customTeaBagDesigns.json';
+import WellnessTeaArticle from './WellnessTeaArticle';
+import wellnessTeaArticle from './wellnessTeaArticle.json';
 import JasmineGreenTeaMilkTeaArticle from './JasmineGreenTeaMilkTeaArticle';
 import OsmanthusBlackTeaArticle from './OsmanthusBlackTeaArticle';
 import TeaSampleEvaluationArticle from './TeaSampleEvaluationArticle';
@@ -21,6 +23,7 @@ export type KnowledgeArticleData = {
 };
 
 export const knowledgeArticles: KnowledgeArticleData[] = [
+  wellnessTeaArticle,
   customTeaBagDesigns,
   {
     category: 'Jasmine Tea / Beverage Guide',
@@ -211,6 +214,10 @@ export default function TeaKnowledge() {
 }
 
 export function KnowledgeArticle({ article }: { article: KnowledgeArticleData }) {
+  if (article.url === wellnessTeaArticle.url) {
+    return <WellnessTeaArticle />;
+  }
+
   if (article.url === customTeaBagDesigns.url) {
     return <CustomTeaBagDesignsArticle />;
   }

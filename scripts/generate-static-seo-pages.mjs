@@ -8,13 +8,14 @@ const distDirectory = path.join(projectRoot, 'dist');
 const sitemapPath = path.join(projectRoot, 'public', 'sitemap.xml');
 const indexPath = path.join(distDirectory, 'index.html');
 
-const [sitemap, indexHtml, customTeaBagDesignsJson] = await Promise.all([
+const [sitemap, indexHtml, ...articleMetadataFiles] = await Promise.all([
   readFile(sitemapPath, 'utf8'),
   readFile(indexPath, 'utf8'),
   readFile(path.join(projectRoot, 'src/pages/customTeaBagDesigns.json'), 'utf8'),
+  readFile(path.join(projectRoot, 'src/pages/wellnessTeaArticle.json'), 'utf8'),
 ]);
 
-const customTeaBagDesigns = JSON.parse(customTeaBagDesignsJson);
+const articleMetadata = articleMetadataFiles.map((file) => JSON.parse(file));
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
@@ -50,8 +51,9 @@ for (const urlValue of sitemapUrls) {
     `<link rel="canonical" href="${url.href}" />`,
   );
 
-  if (url.pathname === customTeaBagDesigns.url) {
-    const { seoTitle, description, image, imageAlt } = customTeaBagDesigns;
+  const article = articleMetadata.find(({ url: articlePath }) => articlePath === url.pathname);
+  if (article) {
+    const { seoTitle, description, image, imageAlt } = article;
     const metadata = [
       `<meta name="description" content="${escapeHtml(description)}" />`,
       `<meta property="og:title" content="${escapeHtml(seoTitle)}" />`,
