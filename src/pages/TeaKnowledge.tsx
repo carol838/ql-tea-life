@@ -3,6 +3,8 @@ import ChineseGreenTeaWholesaleArticle from './ChineseGreenTeaWholesaleArticle';
 import ChoosingTeaForWholesaleArticle from './ChoosingTeaForWholesaleArticle';
 import CustomTeaBagDesignsArticle from './CustomTeaBagDesignsArticle';
 import customTeaBagDesigns from './customTeaBagDesigns.json';
+import HotelBulkTeaArticle from './HotelBulkTeaArticle';
+import hotelBulkTeaArticle from './hotelBulkTeaArticle.json';
 import WellnessTeaArticle from './WellnessTeaArticle';
 import wellnessTeaArticle from './wellnessTeaArticle.json';
 import JasmineGreenTeaMilkTeaArticle from './JasmineGreenTeaMilkTeaArticle';
@@ -23,6 +25,7 @@ export type KnowledgeArticleData = {
 };
 
 export const knowledgeArticles: KnowledgeArticleData[] = [
+  hotelBulkTeaArticle,
   wellnessTeaArticle,
   customTeaBagDesigns,
   {
@@ -214,6 +217,10 @@ export default function TeaKnowledge() {
 }
 
 export function KnowledgeArticle({ article }: { article: KnowledgeArticleData }) {
+  if (article.url === hotelBulkTeaArticle.url) {
+    return <HotelBulkTeaArticle />;
+  }
+
   if (article.url === wellnessTeaArticle.url) {
     return <WellnessTeaArticle />;
   }

@@ -13,6 +13,7 @@ const [sitemap, indexHtml, ...articleMetadataFiles] = await Promise.all([
   readFile(indexPath, 'utf8'),
   readFile(path.join(projectRoot, 'src/pages/customTeaBagDesigns.json'), 'utf8'),
   readFile(path.join(projectRoot, 'src/pages/wellnessTeaArticle.json'), 'utf8'),
+  readFile(path.join(projectRoot, 'src/pages/hotelBulkTeaArticle.json'), 'utf8'),
 ]);
 
 const articleMetadata = articleMetadataFiles.map((file) => JSON.parse(file));
